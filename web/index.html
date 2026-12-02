@@ -6,8 +6,8 @@
 <title>foxBMS 2 — Battery Management System SIL Demo</title>
 <style>
 *{margin:0;padding:0;box-sizing:border-box}
-:root{--bg:#0F0F1A;--panel:#1A1A2E;--border:#2A2A4A;--text:#E0E0F0;--dim:#8888AA;
---accent:#8B5CF6;--accent2:#A78BFA;--ok:#22C55E;--warn:#EAB308;--err:#EF4444;--cold:#3B82F6;--font:'Segoe UI',system-ui,sans-serif}
+:root{color-scheme:light;--bg:#e8ece8;--panel:#ffffff;--border:#d3dbdd;--text:#13252e;--dim:#49636d;--well:#fbfbf8;--well-deep:#f7f7f2;--track:#eef1ee;
+--accent:#0b5cad;--accent2:#0b5cad;--ok:#2f7d5b;--warn:#8a5a12;--warn-bar:#b7791f;--err:#b3261e;--cold:#3d6b7d;--font:system-ui,-apple-system,'Segoe UI',Roboto,'Helvetica Neue',Arial,sans-serif}
 html,body{height:100%;overflow:hidden;background:var(--bg);color:var(--text);font-family:var(--font);font-size:14px}
 .root{display:grid;grid-template-rows:auto 1fr auto auto auto;height:100vh;gap:1px}
 header{display:flex;justify-content:space-between;align-items:center;padding:10px 20px;background:var(--panel);border-bottom:1px solid var(--border)}
@@ -15,31 +15,31 @@ header h1{font-size:18px;font-weight:600;letter-spacing:.5px}
 header h1 span{color:var(--accent2);font-weight:400}
 .header-actions{display:flex;align-items:center;gap:16px}
 .back-link{display:inline-flex;align-items:center;min-height:32px;padding:5px 10px;border:1px solid var(--border);border-radius:4px;color:var(--text);font-size:11px;font-weight:600;letter-spacing:.5px;text-decoration:none;text-transform:uppercase;transition:border-color .2s,color .2s,background .2s}
-.back-link:hover,.back-link:focus-visible{border-color:var(--accent2);background:rgba(139,92,246,.12);color:var(--accent2);outline:none}
+.back-link:hover,.back-link:focus-visible{border-color:var(--accent2);background:rgba(11,92,173,.12);color:var(--accent2);outline:none}
 .status-dot{width:10px;height:10px;border-radius:50%;display:inline-block;margin-right:6px;transition:background .3s}
-.status-dot.ok{background:var(--ok);box-shadow:0 0 6px var(--ok)}
-.status-dot.err{background:var(--err);box-shadow:0 0 6px var(--err)}
+.status-dot.ok{background:var(--ok)}
+.status-dot.err{background:var(--err)}
 .main{display:grid;grid-template-columns:1fr 1fr 1fr 1fr;gap:1px;min-height:0}
 .panel{background:var(--panel);border:1px solid var(--border);padding:14px;overflow-y:auto;display:flex;flex-direction:column}
 .panel-title{font-size:12px;font-weight:600;text-transform:uppercase;letter-spacing:1.5px;color:var(--accent2);margin-bottom:10px}
 .cell-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:6px;flex:1}
-.cell{background:#12122A;border:1px solid var(--border);border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 2px;position:relative;transition:border-color .3s,box-shadow .3s}
-.cell.ok{border-color:#1a4a2a}.cell.warn{border-color:#4a3a0a;box-shadow:inset 0 0 8px rgba(234,179,8,.15)}
-.cell.fault{border-color:var(--err);box-shadow:0 0 10px rgba(239,68,68,.4);animation:pulse 1s infinite}
-@keyframes pulse{0%,100%{box-shadow:0 0 6px rgba(239,68,68,.3)}50%{box-shadow:0 0 14px rgba(239,68,68,.7)}}
+.cell{background:var(--well);border:1px solid var(--border);border-radius:6px;display:flex;flex-direction:column;align-items:center;justify-content:center;padding:4px 2px;position:relative;transition:border-color .3s,box-shadow .3s}
+.cell.ok{border-color:rgba(47,125,91,.45)}.cell.warn{border-color:var(--warn-bar);box-shadow:inset 0 0 8px rgba(183,121,31,.15)}
+.cell.fault{border-color:var(--err);box-shadow:0 0 0 2px rgba(179,38,30,.25);animation:pulse 1s infinite}
+@keyframes pulse{0%,100%{box-shadow:0 0 0 1px rgba(179,38,30,.2)}50%{box-shadow:0 0 0 3px rgba(179,38,30,.35)}}
 .cell-id{font-size:10px;color:var(--dim);font-weight:600}
 .cell-v{font-size:15px;font-weight:700;font-variant-numeric:tabular-nums}
 .cell-v.ok{color:var(--ok)}.cell-v.warn{color:var(--warn)}.cell-v.fault{color:var(--err)}
 .temp-dot{position:absolute;top:3px;right:3px;width:6px;height:6px;border-radius:50%;transition:background .5s}
 .plant-row{display:flex;justify-content:space-between;font-size:13px;padding:3px 0}
 .plant-row .lbl{color:var(--dim)}.plant-row .val{font-weight:600;font-variant-numeric:tabular-nums}
-.plant-bar-track{height:10px;background:#12122A;border-radius:5px;overflow:hidden;border:1px solid var(--border);margin:4px 0 8px}
+.plant-bar-track{height:10px;background:var(--well);border-radius:5px;overflow:hidden;border:1px solid var(--border);margin:4px 0 8px}
 .plant-bar-fill{height:100%;border-radius:4px;transition:width .3s;background:linear-gradient(90deg,var(--accent),var(--ok))}
 .plant-status{display:inline-block;padding:2px 8px;border-radius:4px;font-size:11px;font-weight:600;letter-spacing:.5px}
-.plant-status.dis{background:rgba(34,197,94,.15);color:var(--ok)}
-.plant-status.idle{background:rgba(136,136,170,.15);color:var(--dim)}
-.plant-status.chg{background:rgba(59,130,246,.15);color:var(--cold)}
-.bms-perc{background:#12122A;border:1px solid var(--border);border-radius:6px;padding:10px;margin-top:10px}
+.plant-status.dis{background:rgba(47,125,91,.15);color:var(--ok)}
+.plant-status.idle{background:rgba(73,99,109,.12);color:var(--dim)}
+.plant-status.chg{background:rgba(61,107,125,.15);color:var(--cold)}
+.bms-perc{background:var(--well);border:1px solid var(--border);border-radius:6px;padding:10px;margin-top:10px}
 .bms-perc .panel-title{margin-bottom:6px;font-size:11px}
 .perc-row{display:flex;justify-content:space-between;font-size:12px;padding:2px 0}
 .perc-row .lbl{color:var(--dim)}.perc-row .val{font-weight:600;font-variant-numeric:tabular-nums}
@@ -47,10 +47,10 @@ header h1 span{color:var(--accent2);font-weight:400}
 .state-list{list-style:none;display:flex;flex-direction:column;gap:4px}
 .state-item{display:flex;align-items:center;gap:8px;padding:5px 10px;border-radius:6px;font-size:13px;font-weight:500;transition:all .4s;letter-spacing:.3px}
 .state-item .dot{width:10px;height:10px;border-radius:50%;border:2px solid var(--border);transition:all .4s;flex-shrink:0}
-.state-item.active{background:rgba(139,92,246,.12)}.state-item.active .dot{border-color:var(--accent);background:var(--accent);box-shadow:0 0 8px var(--accent)}
-.state-item.active.error-state{background:rgba(239,68,68,.12)}.state-item.active.error-state .dot{border-color:var(--err);background:var(--err);box-shadow:0 0 8px var(--err)}
-.state-item.active.normal-state{background:rgba(34,197,94,.1)}.state-item.active.normal-state .dot{border-color:var(--ok);background:var(--ok);box-shadow:0 0 8px var(--ok)}
-.state-history{max-height:150px;overflow-y:auto;margin-top:8px;font-family:'Cascadia Code','Fira Code','Consolas',monospace;font-size:11px;line-height:1.6;background:#12122A;border:1px solid var(--border);border-radius:4px;padding:4px 8px}
+.state-item.active{background:rgba(11,92,173,.12)}.state-item.active .dot{border-color:var(--accent);background:var(--accent)}
+.state-item.active.error-state{background:rgba(179,38,30,.12)}.state-item.active.error-state .dot{border-color:var(--err);background:var(--err)}
+.state-item.active.normal-state{background:rgba(47,125,91,.1)}.state-item.active.normal-state .dot{border-color:var(--ok);background:var(--ok)}
+.state-history{max-height:150px;overflow-y:auto;margin-top:8px;font-family:'Cascadia Code','Fira Code','Consolas',monospace;font-size:11px;line-height:1.6;background:var(--well);border:1px solid var(--border);border-radius:4px;padding:4px 8px}
 .sh-entry{white-space:pre;color:var(--dim)}.sh-entry.current{color:var(--ok);font-weight:700}.sh-entry.restart{color:var(--warn)}
 .contactor-schematic{margin-top:8px}
 .ctr-row{display:flex;align-items:center;gap:0;height:28px;margin-bottom:4px}
@@ -60,28 +60,28 @@ header h1 span{color:var(--accent2);font-weight:400}
 .ctr-wire.pre{border-top:2px dashed;height:0}
 .ctr-wire.pre.closed{border-color:var(--ok)}.ctr-wire.pre.open{border-color:var(--err);opacity:.4}
 .ctr-box{width:22px;height:16px;border:2px solid;border-radius:3px;flex-shrink:0;transition:all .3s;display:flex;align-items:center;justify-content:center;font-size:8px}
-.ctr-box.closed{border-color:var(--ok);background:rgba(34,197,94,.25);color:var(--ok)}
+.ctr-box.closed{border-color:var(--ok);background:rgba(47,125,91,.25);color:var(--ok)}
 .ctr-box.open{border-color:var(--err);background:transparent;color:var(--err)}
 .ctr-state{width:52px;font-size:10px;font-weight:600;padding-left:6px;flex-shrink:0}
-.inject-toggle{display:flex;gap:12px;margin-bottom:10px;padding:6px 8px;background:#12122A;border:1px solid var(--border);border-radius:6px;font-size:12px}
+.inject-toggle{display:flex;gap:12px;margin-bottom:10px;padding:6px 8px;background:var(--well);border:1px solid var(--border);border-radius:6px;font-size:12px}
 .inject-toggle label{display:flex;align-items:center;gap:4px;cursor:pointer;color:var(--dim)}
 .inject-toggle input:checked+span{color:var(--accent2)}
 .inject-group{margin-bottom:8px}
 .inject-group label{font-size:11px;color:var(--dim);display:block;margin-bottom:3px}
 .inject-row{display:flex;gap:4px;align-items:center}
-.inject-row select,.inject-row input{background:#12122A;border:1px solid var(--border);color:var(--text);padding:4px 6px;border-radius:4px;font-size:12px;width:60px}
+.inject-row select,.inject-row input{background:var(--well);border:1px solid var(--border);color:var(--text);padding:4px 6px;border-radius:4px;font-size:12px;width:60px}
 .inject-row select{width:auto;flex:1}
 .btn{padding:5px 10px;border:none;border-radius:4px;font-size:11px;font-weight:600;cursor:pointer;transition:all .2s;text-transform:uppercase;letter-spacing:.5px}
-.btn-inject{background:rgba(139,92,246,.2);color:var(--accent2);border:1px solid rgba(139,92,246,.3)}
-.btn-inject:hover{background:rgba(139,92,246,.35)}
-.btn-clear{background:rgba(239,68,68,.15);color:var(--err);border:1px solid rgba(239,68,68,.3);width:100%;margin-top:8px;padding:7px}
-.btn-clear:hover{background:rgba(239,68,68,.3)}
+.btn-inject{background:rgba(11,92,173,.2);color:var(--accent2);border:1px solid rgba(11,92,173,.3)}
+.btn-inject:hover{background:rgba(11,92,173,.35)}
+.btn-clear{background:rgba(179,38,30,.15);color:var(--err);border:1px solid rgba(179,38,30,.3);width:100%;margin-top:8px;padding:7px}
+.btn-clear:hover{background:rgba(179,38,30,.3)}
 .diag{margin-top:auto;padding-top:8px;border-top:1px solid var(--border)}
 .diag-row{display:flex;justify-content:space-between;font-size:12px;padding:2px 0}
 .diag-row .val{font-variant-numeric:tabular-nums;color:var(--accent2)}
 footer{background:var(--panel);border-top:1px solid var(--border);padding:8px 20px;display:flex;align-items:center;gap:24px;font-size:13px;flex-wrap:wrap}
 .soc-bar{display:flex;align-items:center;gap:8px;flex:1;max-width:320px}
-.soc-track{flex:1;height:14px;background:#12122A;border-radius:7px;overflow:hidden;border:1px solid var(--border)}
+.soc-track{flex:1;height:14px;background:var(--well);border-radius:7px;overflow:hidden;border:1px solid var(--border)}
 .soc-fill{height:100%;border-radius:6px;transition:width .3s,background .3s;background:linear-gradient(90deg,var(--accent),var(--ok))}
 .soc-pct{font-weight:700;font-variant-numeric:tabular-nums;min-width:44px;text-align:right}
 .stat{display:flex;align-items:center;gap:4px;font-variant-numeric:tabular-nums}
@@ -89,9 +89,9 @@ footer{background:var(--panel);border-top:1px solid var(--border);padding:8px 20
 .sub{font-size:10px;color:var(--dim);margin-left:auto}
 .can-monitor{background:var(--panel);border-top:1px solid var(--border);padding:4px 12px}
 .can-monitor .panel-title{margin-bottom:4px}
-.can-log{height:120px;overflow-y:auto;background:#0A0A14;border:1px solid var(--border);border-radius:4px;padding:4px 8px;font-family:'Cascadia Code','Fira Code','Consolas',monospace;font-size:11px;line-height:1.5}
+.can-log{height:120px;overflow-y:auto;background:var(--well-deep);border:1px solid var(--border);border-radius:4px;padding:4px 8px;font-family:'Cascadia Code','Fira Code','Consolas',monospace;font-size:11px;line-height:1.5}
 .can-frame{white-space:pre}
-.can-bms{color:var(--ok)}.can-plant{color:var(--cold)}.can-probe{color:var(--accent2)}.can-ml{color:#F59E0B}.can-other{color:var(--dim)}
+.can-bms{color:var(--ok)}.can-plant{color:var(--cold)}.can-probe{color:var(--accent2)}.can-ml{color:var(--warn)}.can-other{color:var(--dim)}
 #connLabel{font-size:12px;color:var(--dim)}
 </style>
 </head>
@@ -136,7 +136,7 @@ footer{background:var(--panel);border-top:1px solid var(--border);padding:8px 20
       <div class="perc-row"><span class="lbl">Pack Power</span><span class="val" id="percPackP">--- W</span></div>
     </div>
     <!-- Method explanation -->
-    <div id="methodInfo" style="display:none;margin-top:10px;background:#0A0A14;border:1px solid var(--border);border-radius:6px;padding:8px;font-size:10px;line-height:1.5">
+    <div id="methodInfo" style="display:none;margin-top:10px;background:var(--well-deep);border:1px solid var(--border);border-radius:6px;padding:8px;font-size:10px;line-height:1.5">
       <div style="color:var(--accent2);font-weight:600;margin-bottom:4px" id="methodTitle">STUCK_AT_MAX</div>
       <div style="color:var(--dim)" id="methodDesc">Signal frozen at maximum valid value</div>
       <pre style="color:var(--ok);margin:4px 0 0;font-size:9px;line-height:1.3" id="methodGraph">───────┐
@@ -180,11 +180,11 @@ footer{background:var(--panel);border-top:1px solid var(--border);padding:8px 20
     <div class="inject-group"><label>Overcurrent</label><div class="inject-row"><input type="number" id="ocValue" value="200" min="0" max="200" style="width:50px"> A<button class="btn btn-inject" onclick="inject('oc')">Inject</button></div></div>
     <div class="inject-group"><label>Discharge Current</label><div class="inject-row"><input type="range" id="dischargeSlider" min="0" max="10" step="0.5" value="1" style="flex:1" oninput="setDischargeCurrent(this.value)"><span id="dischargeLabel" style="min-width:40px;text-align:right;font-size:12px">1.0 A</span></div></div>
     <button class="btn btn-clear" onclick="clearAll()">Clear All Faults</button>
-    <button class="btn" onclick="resetVecu()" style="background:rgba(234,179,8,.15);color:var(--warn);border:1px solid rgba(234,179,8,.3);width:100%;margin-top:6px;padding:7px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;cursor:pointer" title="Clears overrides on both plant and BMS, restarts processes.">Reset System</button>
+    <button class="btn" onclick="resetVecu()" style="background:rgba(183,121,31,.15);color:var(--warn);border:1px solid rgba(183,121,31,.3);width:100%;margin-top:6px;padding:7px;font-size:11px;font-weight:600;text-transform:uppercase;letter-spacing:.5px;cursor:pointer" title="Clears overrides on both plant and BMS, restarts processes.">Reset System</button>
     <!-- Event Log -->
     <div style="margin-top:8px;border-top:1px solid var(--border);padding-top:6px">
       <div class="panel-title">Event Log</div>
-      <div id="eventLog" style="height:100px;overflow-y:auto;background:#0A0A14;border:1px solid var(--border);border-radius:4px;padding:4px 6px;font-family:monospace;font-size:10px;line-height:1.6"></div>
+      <div id="eventLog" style="height:100px;overflow-y:auto;background:var(--well-deep);border:1px solid var(--border);border-radius:4px;padding:4px 6px;font-family:monospace;font-size:10px;line-height:1.6"></div>
     </div>
     <div class="diag" id="diag">
       <div class="panel-title">Diagnostics</div>
@@ -244,56 +244,56 @@ footer{background:var(--panel);border-top:1px solid var(--border);padding:8px 20
   </div>
   <div style="display:grid;grid-template-columns:repeat(6,1fr);gap:12px;margin-top:8px">
     <!-- SOC Comparison -->
-    <div style="background:#12122A;border:1px solid var(--border);border-radius:6px;padding:10px">
+    <div style="background:var(--well);border:1px solid var(--border);border-radius:6px;padding:10px">
       <div style="font-size:10px;color:var(--accent2);letter-spacing:1px;margin-bottom:6px">SOC LSTM</div>
       <div style="font-size:22px;font-weight:700;font-variant-numeric:tabular-nums" id="mlSocVal">---%</div>
       <div style="font-size:10px;margin-top:4px">
         <span style="color:var(--dim)">vs BMS:</span>
         <span id="mlSocDiff" style="font-weight:600">---</span>
       </div>
-      <div style="height:4px;background:#1a1a3a;border-radius:2px;margin-top:6px;overflow:hidden">
+      <div style="height:4px;background:var(--track);border-radius:2px;margin-top:6px;overflow:hidden">
         <div id="mlSocBar" style="height:100%;width:0%;background:var(--accent);border-radius:2px;transition:width .3s"></div>
       </div>
     </div>
     <!-- SOH -->
-    <div style="background:#12122A;border:1px solid var(--border);border-radius:6px;padding:10px">
+    <div style="background:var(--well);border:1px solid var(--border);border-radius:6px;padding:10px">
       <div style="font-size:10px;color:var(--accent2);letter-spacing:1px;margin-bottom:6px">SOH</div>
       <div style="font-size:22px;font-weight:700;font-variant-numeric:tabular-nums" id="mlSohVal">---%</div>
       <div style="font-size:10px;color:var(--dim);margin-top:4px">Transformer</div>
-      <div style="height:4px;background:#1a1a3a;border-radius:2px;margin-top:6px;overflow:hidden">
+      <div style="height:4px;background:var(--track);border-radius:2px;margin-top:6px;overflow:hidden">
         <div id="mlSohBar" style="height:100%;width:0%;background:var(--ok);border-radius:2px;transition:width .3s"></div>
       </div>
     </div>
     <!-- Thermal Risk -->
-    <div style="background:#12122A;border:1px solid var(--border);border-radius:6px;padding:10px">
+    <div style="background:var(--well);border:1px solid var(--border);border-radius:6px;padding:10px">
       <div style="font-size:10px;color:var(--accent2);letter-spacing:1px;margin-bottom:6px">THERMAL</div>
       <div style="font-size:22px;font-weight:700;font-variant-numeric:tabular-nums" id="mlThermalVal">0.000</div>
       <div style="font-size:10px;color:var(--dim);margin-top:4px">CNN risk score</div>
-      <div style="height:4px;background:#1a1a3a;border-radius:2px;margin-top:6px;overflow:hidden">
+      <div style="height:4px;background:var(--track);border-radius:2px;margin-top:6px;overflow:hidden">
         <div id="mlThermalBar" style="height:100%;width:0%;border-radius:2px;transition:width .3s,background .3s"></div>
       </div>
     </div>
     <!-- Imbalance -->
-    <div style="background:#12122A;border:1px solid var(--border);border-radius:6px;padding:10px">
+    <div style="background:var(--well);border:1px solid var(--border);border-radius:6px;padding:10px">
       <div style="font-size:10px;color:var(--accent2);letter-spacing:1px;margin-bottom:6px">IMBALANCE</div>
       <div style="font-size:22px;font-weight:700;font-variant-numeric:tabular-nums" id="mlImbalVal">--- mV</div>
       <div style="font-size:10px;color:var(--dim);margin-top:4px">Cell V spread</div>
-      <div style="height:4px;background:#1a1a3a;border-radius:2px;margin-top:6px;overflow:hidden">
+      <div style="height:4px;background:var(--track);border-radius:2px;margin-top:6px;overflow:hidden">
         <div id="mlImbalBar" style="height:100%;width:0%;background:var(--cold);border-radius:2px;transition:width .3s"></div>
       </div>
     </div>
     <!-- RUL -->
-    <div style="background:#12122A;border:1px solid var(--border);border-radius:6px;padding:10px">
+    <div style="background:var(--well);border:1px solid var(--border);border-radius:6px;padding:10px">
       <div style="font-size:10px;color:var(--accent2);letter-spacing:1px;margin-bottom:6px">RUL</div>
       <div style="font-size:22px;font-weight:700;font-variant-numeric:tabular-nums" id="mlRulVal">---</div>
       <div style="font-size:10px;color:var(--dim);margin-top:4px">Cycles remaining</div>
     </div>
     <!-- Anomaly -->
-    <div style="background:#12122A;border:1px solid var(--border);border-radius:6px;padding:10px">
+    <div style="background:var(--well);border:1px solid var(--border);border-radius:6px;padding:10px">
       <div style="font-size:10px;color:var(--accent2);letter-spacing:1px;margin-bottom:6px">ANOMALY</div>
       <div style="font-size:22px;font-weight:700;font-variant-numeric:tabular-nums" id="mlAnomVal">0.000</div>
       <div style="font-size:10px;color:var(--dim);margin-top:4px">IsolationForest</div>
-      <div style="height:4px;background:#1a1a3a;border-radius:2px;margin-top:6px;overflow:hidden">
+      <div style="height:4px;background:var(--track);border-radius:2px;margin-top:6px;overflow:hidden">
         <div id="mlAnomBar" style="height:100%;width:0%;border-radius:2px;transition:width .3s,background .3s"></div>
       </div>
     </div>
