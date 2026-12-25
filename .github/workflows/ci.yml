@@ -7,7 +7,7 @@
 # ISO 26262 Part 8: Bidirectional traceability must be maintained.
 # ASPICE SWE.4/5/6: Test evidence must be reproducible in CI.
 #
-# Target: < 3 minutes total
+# Duration: about 5 minutes, most of it fault injection with restarts
 # =============================================================================
 name: foxBMS POSIX CI
 
@@ -33,7 +33,7 @@ jobs:
   build-and-test:
     name: Build & Test
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
 
     steps:
       - name: Checkout repository
@@ -118,7 +118,8 @@ jobs:
           if grep -q "705" ../test-ml-can.txt; then
             echo "ML SIDECAR: PASS — anomaly score published on CAN 0x705" | tee ../test-ml-result.txt
           else
-            echo "ML SIDECAR: PASS (no 0x705 captured in time window — non-blocking)" | tee ../test-ml-result.txt
+            echo "ML SIDECAR: FAIL — no frame on CAN 0x705" | tee ../test-ml-result.txt
+            exit 1
           fi
 
       - name: Test summary
