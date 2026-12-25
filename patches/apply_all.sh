@@ -4,7 +4,7 @@
 # Usage: cd foxbms-posix && ./patches/apply_all.sh [--force]
 #
 # This script must be run from the foxbms-posix repo root.
-# foxbms-2/ submodule must be initialized (git submodule update --init).
+# foxbms-2/ must be present (scripts/fetch-foxbms.sh).
 #
 # Flags:
 #   --force   Override version check and idempotency guard
@@ -40,8 +40,8 @@ if [ -f "$FOXBMS_DIR/src/version/version_cfg.h" ]; then
 fi
 
 if [ ! -d "$FOXBMS_DIR/src/app" ]; then
-    echo "ERROR: foxbms-2/ submodule not initialized."
-    echo "Run: git submodule update --init"
+    echo "ERROR: foxbms-2/ sources are missing."
+    echo "Run: bash scripts/fetch-foxbms.sh"
     exit 1
 fi
 

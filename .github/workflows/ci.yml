@@ -33,9 +33,9 @@ jobs:
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          submodules: recursive
-          fetch-depth: 0
+
+      - name: Fetch foxBMS 2 sources
+        run: bash scripts/fetch-foxbms.sh
 
       - name: Install dependencies
         run: |
@@ -45,11 +45,10 @@ jobs:
             python3 \
             can-utils iproute2
 
-      - name: Verify submodule checkout
+      - name: Verify foxBMS 2 sources
         run: |
-          echo "foxbms-2 commit: $(cd foxbms-2 && git log --oneline -1)"
-          ls foxbms-2/src/os/freertos/freertos/portable/ThirdParty/GCC/Posix/portmacro.h || echo "POSIX PORT MISSING"
-          ls foxbms-2/src/app/engine/diag/diag.c || echo "diag.c MISSING"
+          git -C foxbms-2 log --oneline -1
+          ls foxbms-2/src/app/engine/diag/diag.c
 
       - name: Copy HALCoGen headers + FreeRTOS POSIX port
         run: |
