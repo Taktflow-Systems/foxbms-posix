@@ -88,12 +88,6 @@
 <a href="interlock.html">Interlock</a>
 <a href="dbc-signals.html">DBC Signals</a>
 </div>
-<div class="sidebar-group"><h2>Business &amp; Service</h2>
-<a href="reusable-pipeline.html">Reusable Pipeline</a>
-<a href="ml-integration.html">ML Integration</a>
-<a href="ml-feasibility.html">ML Feasibility</a>
-<a href="hil-data-plan.html">HIL Data Plan</a>
-</div>
 <p class="search-status" id="search-status" role="status"></p>
 </nav>
 </details>
@@ -175,12 +169,12 @@
 </thead>
 <tbody>
 <tr>
-<td>Test cases</td>
-<td><strong>2,005</strong> (ASIL-D level)</td>
+<td>Fault injection cases in the matrix</td>
+<td><strong>2,005</strong></td>
 </tr>
 <tr>
-<td>Test pass rate</td>
-<td><strong>29/31</strong> scenarios (100% runnable)</td>
+<td>Run in CI on every push to <code>main</code></td>
+<td>build, smoke test, first 10 priority-1 fault cases</td>
 </tr>
 <tr>
 <td>Requirement IDs traced</td>
@@ -241,19 +235,11 @@
 <hr />
 <h2 id="quick-start">Quick Start</h2>
 <pre><code class="language-bash"># Prerequisites: Ubuntu 24.04, GCC 13+, Python 3.12
-git clone --recursive https://github.com/nhuvaoanh123/foxbms-posix.git
+git clone https://github.com/Taktflow-Systems/foxbms-posix.git
 cd foxbms-posix
 
-# Apply patches to foxBMS source
-cd foxbms-2
-for p in ../patches/patch_*.py; do python3 &quot;$p&quot;; done
-cd ..
-
-# Build
-cd src &amp;&amp; make clean &amp;&amp; make -j4 &amp;&amp; cd ..
-
-# Set up virtual CAN
-sudo ip link add vcan1 type vcan &amp;&amp; sudo ip link set vcan1 up
+# Fetch foxBMS 2, apply the patches, build, set up virtual CAN
+./setup.sh vcan1
 
 # Run plant model (background)
 cd src &amp;&amp; python3 plant_model.py vcan1 &amp;
@@ -315,11 +301,6 @@ start docs/site/index.html              # Windows
 <td>Gap analysis, coverage matrix, troubleshooting, audits</td>
 </tr>
 <tr>
-<td><a href="docs/business/">docs/business/</a></td>
-<td>4</td>
-<td>ML anomaly detection, reusable SIL pipeline, HIL data plan</td>
-</tr>
-<tr>
 <td><a href="docs/test/">docs/test/</a></td>
 <td>3</td>
 <td>Fault injection test matrices</td>
@@ -337,7 +318,7 @@ python scripts/trace-gen.py --stats   # Print summary
 <pre><code>foxbms-posix/
 ├── README.md, STATUS.md, PLAN.md    ← You are here
 ├── setup.sh                          ← Single-command setup + build + test
-├── foxbms-2/                         ← Upstream foxBMS v1.10.0 (submodule)
+├── foxbms-2/                         ← Upstream foxBMS v1.10.0 (scripts/fetch-foxbms.sh)
 ├── src/                              ← POSIX port source + tests
 │   ├── foxbms_posix_main.c           Entry point + cooperative main loop
 │   ├── hal_stubs_posix.c             80+ HAL stubs (replace real hardware)
@@ -356,7 +337,6 @@ python scripts/trace-gen.py --stats   # Print summary
     ├── aspice-cl2/                   ASPICE CL2 + ISO 26262 ASIL-D
     ├── foxbms-upstream/              foxBMS module reference
     ├── project/                      Gap analysis, coverage, troubleshooting
-    ├── business/                     ML integration, reusable pipeline
     └── test/                         Fault injection test matrices
 </code></pre>
 <hr />

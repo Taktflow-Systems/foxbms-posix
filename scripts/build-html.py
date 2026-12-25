@@ -164,12 +164,6 @@ SECTIONS = [
         ("Interlock", DOCS_DIR / "foxbms-upstream" / "software" / "driver" / "interlock.md"),
         ("DBC Signals", DOCS_DIR / "foxbms-upstream" / "dbc" / "foxbms-signals-summary.md"),
     ]),
-    ("Business & Service", [
-        ("Reusable Pipeline", DOCS_DIR / "business" / "pipeline-reusable.md"),
-        ("ML Integration", DOCS_DIR / "business" / "proposal-ml-integration.md"),
-        ("ML Feasibility", DOCS_DIR / "business" / "feasibility-ml-integration.md"),
-        ("HIL Data Plan", DOCS_DIR / "business" / "plan-hil-data-capture.md"),
-    ]),
 ]
 
 

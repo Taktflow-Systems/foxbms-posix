@@ -88,12 +88,6 @@
 <a href="interlock.html">Interlock</a>
 <a href="dbc-signals.html">DBC Signals</a>
 </div>
-<div class="sidebar-group"><h2>Business &amp; Service</h2>
-<a href="reusable-pipeline.html">Reusable Pipeline</a>
-<a href="ml-integration.html">ML Integration</a>
-<a href="ml-feasibility.html">ML Feasibility</a>
-<a href="hil-data-plan.html">HIL Data Plan</a>
-</div>
 <p class="search-status" id="search-status" role="status"></p>
 </nav>
 </details>
@@ -136,6 +130,13 @@
 <td>An Dao</td>
 <td>Dr. K. Richter</td>
 <td>Initial release</td>
+</tr>
+<tr>
+<td>1.1</td>
+<td>2026-03-27</td>
+<td>Claude (AI)</td>
+<td>An Dao</td>
+<td>Section 11: expand SW-REQ-ML-001 and SW-REQ-ML-006 with P95 error, max error, region-specific RMSE, cycle-to-cycle noise, SOH range guard, and inference latency gates</td>
 </tr>
 </tbody>
 </table></div>
@@ -1004,6 +1005,274 @@ on the POSIX SIL target.</p>
 <li>It is covered by at least one test case in SWE.4-001, SWE.5-001, or SWE.6-001.</li>
 <li>The covering test case passes on the POSIX SIL target.</li>
 </ol>
+<hr />
+<h2 id="11-ml-inference-module-requirements-phase-2-addition">11. ML Inference Module Requirements (Phase 2 Addition)</h2>
+<p><strong>Revision</strong>: 2.1 — 2026-03-27. Rationale: Phase 1 audit
+(<code>docs/ai_audit.md</code>) identified 12 accuracy gaps (GAP-ML-001..012). Phase 2 adds
+formal requirements to close P0 and P1 gaps. Rev 2.1 clarifies SW-REQ-ML-001 and
+SW-REQ-ML-006 with additional KPIs (P95 error, max error, region-specific RMSE,
+cycle-to-cycle noise, SOH range guard, inference latency) that were absent from Rev 2.0.
+See <code>docs/plans/plan-ai-180-day.md</code> Phase 2 section for implementation tasks and evidence.</p>
+<p><strong>Safety classification</strong>: All requirements in this section are <strong>QM</strong> (non-safety).
+The ML inference layer (<code>src/ml_sidecar.py</code>, VPS-side Python) is an advisory monitoring
+function. It publishes predictions on CAN 0x700–0x705 which are displayed on a
+monitoring dashboard and may be used to inform operator decisions. The ML layer
+<strong>does not</strong> control any actuator. Safety protection of the battery pack is provided
+exclusively by the deterministic SOA module (<span class="trace-id" style="border-bottom:1px dashed #2ecc71;cursor:help"><a href="traceability.html" style="color:#2ecc71;text-decoration:none">SW-REQ-001</a><span class="trace-badges"><div class="tb-section"><span class="tb-label">&#x2191; Traces Up</span><br><a class="tb-link tb-up" href="sys-1-stakeholder-reqs.html#stkh-req-007">STKH-REQ-007</a><a class="tb-link tb-up" href="part-8-traceability.html#sys-req-020">SYS-REQ-020</a><a class="tb-link tb-up" href="part-4-tsc.html#tsr-001">TSR-001</a></div><div class="tb-section"><span class="tb-label">&#x2193; Traces Down</span><br><a class="tb-link tb-down" href="traceability.html">FI-COMBO-1395</a><a class="tb-link tb-down" href="traceability.html">FI-COMBO-1396</a><a class="tb-link tb-down" href="traceability.html">FI-COMBO-1397</a><a class="tb-link tb-down" href="traceability.html">FI-COMBO-1398</a><a class="tb-link tb-down" href="traceability.html">FI-COMBO-1399</a><a class="tb-link tb-down" href="traceability.html">FI-COMBO-1400</a><a class="tb-link tb-down" href="traceability.html">FI-COMBO-1407</a><a class="tb-link tb-down" href="traceability.html">FI-COMBO-1408</a><span style="color:var(--text2)"> +412 more</span></div></span></span>..<span class="trace-id" style="border-bottom:1px dashed #2ecc71;cursor:help"><a href="traceability.html" style="color:#2ecc71;text-decoration:none">SW-REQ-035</a><span class="trace-badges"><div class="tb-section"><span class="tb-label">&#x2191; Traces Up</span><br><a class="tb-link tb-up" href="part-8-traceability.html#sys-req-084">SYS-REQ-084</a><a class="tb-link tb-up" href="sys-2-system-reqs.html#sys-req-154">SYS-REQ-154</a></div><div class="tb-section"><span class="tb-label">&#x2193; Traces Down</span><br><a class="tb-link tb-down" href="swe-5-integration-tests.html#it-036">IT-036</a><a class="tb-link tb-down" href="swe-4-unit-tests.html#ut-001">UT-001</a></div></span></span>, ASIL-D) and the
+BMS state machine (<span class="trace-id" style="border-bottom:1px dashed #2ecc71;cursor:help"><a href="traceability.html" style="color:#2ecc71;text-decoration:none">SW-REQ-040</a><span class="trace-badges"><div class="tb-section"><span class="tb-label">&#x2191; Traces Up</span><br><a class="tb-link tb-up" href="sys-1-stakeholder-reqs.html#stkh-req-019">STKH-REQ-019</a><a class="tb-link tb-up" href="part-8-traceability.html#sys-req-071">SYS-REQ-071</a><a class="tb-link tb-up" href="sys-2-system-reqs.html#sys-req-090">SYS-REQ-090</a></div><div class="tb-section"><span class="tb-label">&#x2193; Traces Down</span><br><a class="tb-link tb-down" href="traceability.html">FI-COMBO-1783</a><a class="tb-link tb-down" href="traceability.html">FI-COMBO-1784</a><a class="tb-link tb-down" href="traceability.html">FI-COMBO-1785</a><a class="tb-link tb-down" href="traceability.html">FI-COMBO-1786</a><a class="tb-link tb-down" href="traceability.html">FI-COMBO-1787</a><a class="tb-link tb-down" href="traceability.html">FI-COMBO-1788</a><a class="tb-link tb-down" href="traceability.html">FI-COMBO-1789</a><a class="tb-link tb-down" href="traceability.html">FI-COMBO-1790</a><span style="color:var(--text2)"> +320 more</span></div></span></span>..<span class="trace-id" style="border-bottom:1px dashed #2ecc71;cursor:help"><a href="traceability.html" style="color:#2ecc71;text-decoration:none">SW-REQ-045</a><span class="trace-badges"><div class="tb-section"><span class="tb-label">&#x2191; Traces Up</span><br><a class="tb-link tb-up" href="part-8-traceability.html#sys-req-055">SYS-REQ-055</a><a class="tb-link tb-up" href="part-8-traceability.html#sys-req-085">SYS-REQ-085</a><a class="tb-link tb-up" href="sys-2-system-reqs.html#sys-req-094">SYS-REQ-094</a></div><div class="tb-section"><span class="tb-label">&#x2193; Traces Down</span><br><a class="tb-link tb-down" href="traceability.html">FI-RECOV-1439</a><a class="tb-link tb-down" href="traceability.html">FI-RECOV-1440</a><a class="tb-link tb-down" href="traceability.html">FI-RECOV-1441</a><a class="tb-link tb-down" href="traceability.html">FI-RECOV-1442</a><a class="tb-link tb-down" href="traceability.html">FI-RECOV-1443</a><a class="tb-link tb-down" href="traceability.html">FI-RECOV-1444</a><a class="tb-link tb-down" href="traceability.html">FI-RECOV-1445</a><a class="tb-link tb-down" href="traceability.html">FI-RECOV-1446</a><span style="color:var(--text2)"> +65 more</span></div></span></span>, ASIL-D). An incorrect ML SOC prediction
+cannot cause a safety violation because the BMS acts on coulomb-counting SOC
+(<span class="trace-id" style="border-bottom:1px dashed #2ecc71;cursor:help"><a href="traceability.html" style="color:#2ecc71;text-decoration:none">SW-REQ-070</a><span class="trace-badges"><div class="tb-section"><span class="tb-label">&#x2191; Traces Up</span><br><a class="tb-link tb-up" href="sys-1-stakeholder-reqs.html#stkh-req-005">STKH-REQ-005</a><a class="tb-link tb-up" href="sys-1-stakeholder-reqs.html#stkh-req-016">STKH-REQ-016</a><a class="tb-link tb-up" href="part-8-traceability.html#sys-req-010">SYS-REQ-010</a><a class="tb-link tb-up" href="part-8-traceability.html#sys-req-012">SYS-REQ-012</a><a class="tb-link tb-up" href="sys-2-system-reqs.html#sys-req-130">SYS-REQ-130</a><a class="tb-link tb-up" href="part-4-tsc.html#tsr-013">TSR-013</a></div><div class="tb-section"><span class="tb-label">&#x2193; Traces Down</span><br><a class="tb-link tb-down" href="swe-5-integration-tests.html#it-002">IT-002</a><a class="tb-link tb-down" href="traceability.html">UT-070</a></div></span></span>), not ML SOC. This independence is the justification for QM classification.</p>
+<h3 id="111-soc-estimation-accuracy">11.1 SOC Estimation Accuracy</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Derives From</th>
+<th>ASIL</th>
+<th>Verification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SW-REQ-ML-001</td>
+<td>The SOC LSTM shall achieve the following accuracy KPIs on the FOBSS validation dataset (real foxBMS 2 hardware, KIT Radar; minimum N ≥ 1,000 samples) after applying normalization statistics computed from the training split. Partial FOBSS fine-tune (Day 35–36 path) is permitted if OCV + norm-stats correction alone does not reach the gates. <strong>(a) RMSE ≤ 3.0%</strong> — primary accuracy gate. <strong>(b) MAE ≤ 2.0%</strong> — median-error gate; insensitive to outliers. <strong>(c) 95th-percentile absolute error ≤ 5.0%</strong> — tail-error gate; at RMSE = 3.0% with near-Gaussian residuals, P95 ≈ 4.9%; catches spikes not visible in mean metrics. <strong>(d) Maximum single-sample absolute error ≤ 8.0%</strong> on FOBSS — clips extreme outliers that would mislead operators (corresponds to approximately 2.7σ at RMSE = 3.0%). <strong>(e) Region-specific RMSE</strong>: plateau region (20–80% SOC) <strong>≤ 4.5%</strong>; boundary regions (0–20% and 80–100% SOC) <strong>≤ 4.0%</strong> — NMC 811 has a shallow OCV gradient across the plateau, making LSTM reliant on current integration there; region-level gates ensure no single operating zone fails silently even when the global gate passes. <strong>(f) Steady-state SOC bias over a 30-minute foxBMS SIL window ≤ ±3.0%</strong> — limits systematic offset visible on the operator dashboard. <strong>(g) Inference latency ≤ 100 ms</strong> per 1 Hz tick on the VPS host (Intel/AMD x86-64, ONNX Runtime ≥ 1.15) — leaves ≥ 900 ms of scheduling headroom within the 1-second tick period. <strong>Acceptance</strong>: <code>scripts/compare_soc_fix_stages.py</code> reports FOBSS RMSE ≤ 3.0%, MAE ≤ 2.0%, P95 ≤ 5.0%, max ≤ 8.0%, plateau RMSE ≤ 4.5%, boundary RMSE ≤ 4.0%; <code>tests/test_ml_accuracy.py::TestSOCLSTMAccuracy::test_sil_bias</code> passes (gate ±3.0%); <code>tests/test_ml_accuracy.py::TestSOCLSTMAccuracy::test_inference_latency</code> reports mean latency ≤ 100 ms.</td>
+<td>GAP-ML-001</td>
+<td>QM</td>
+<td>ML-TC-001</td>
+</tr>
+<tr>
+<td>SW-REQ-ML-002</td>
+<td>SOC LSTM normalization statistics (<code>soc_lstm_mean.npy</code>, <code>soc_lstm_std.npy</code>) shall be computed from the BMW i3 training split (trips 1–60, ≥60,000 samples), not from estimated specification values. The provenance record in <code>data/norm_stats/registry.json</code> shall identify the source dataset, split, and sample count. <strong>Acceptance</strong>: <code>registry.json</code> field <code>computed_from_dataset</code> = "bmw-i3-kaggle-72trips", <code>split</code> = "train (trips 1-60)", <code>n_samples</code> &gt; 0.</td>
+<td>GAP-ML-002</td>
+<td>QM</td>
+<td>ML-TC-002</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="112-plant-model-ocv-fidelity">11.2 Plant Model OCV Fidelity</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Derives From</th>
+<th>ASIL</th>
+<th>Verification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SW-REQ-ML-003</td>
+<td>The OCV lookup table in <code>src/plant_model.py</code> shall use a ≥21-point measured NMC 811 S-curve covering 0–100% SOC. The table shall be monotonically non-decreasing. The plateau region (30–70% SOC) shall have a gradient ≤ 5 mV/%. The round-trip error (SOC → OCV → SOC via linear interpolation) shall be &lt; 1.0%. <strong>Acceptance</strong>: <code>scripts/validate_ocv_table.py</code> exits 0.</td>
+<td>P0.3 (ml-improvement-plan.md)</td>
+<td>QM</td>
+<td>ML-TC-003</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="113-anomaly-detection-accuracy">11.3 Anomaly Detection Accuracy</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Derives From</th>
+<th>ASIL</th>
+<th>Verification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SW-REQ-ML-004</td>
+<td>The IsolationForest anomaly model shall be trained on a dataset containing ≥30 minutes of real foxBMS SIL CAN baseline data (from automated telemetry, Phase 1 Day 1–2 deliverable). The model shall achieve a mean anomaly score &lt; 0.15 on a 5-minute hold-out of real normal-operation SIL data. <strong>Acceptance</strong>: <code>scripts/retrain_anomaly_real.py</code> hold-out mean &lt; 0.15 on training completion; <code>scripts/validate_anomaly_v2.py</code> normal mean &lt; 0.15 on VPS.</td>
+<td>GAP-ML-003</td>
+<td>QM</td>
+<td>ML-TC-004</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="114-thermal-risk-inference">11.4 Thermal Risk Inference</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Derives From</th>
+<th>ASIL</th>
+<th>Verification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SW-REQ-ML-005</td>
+<td>The thermal inference pipeline in <code>src/ml_sidecar.py</code> shall compute dT/dt (°C/s) as a finite difference of successive T_avg samples at the 1 Hz inference tick. The computed dT/dt shall be non-zero in ≥90% of samples during active discharge (</td>
+<td>I_A</td>
+<td>&gt; 0.1 A). <strong>Acceptance</strong>: <code>tests/test_thermal_cnn_phase2.py::test_dTdt_nonzero_during_discharge</code> passes.</td>
+<td>GAP-ML-004</td>
+</tr>
+<tr>
+<td>SW-REQ-ML-010</td>
+<td>The Thermal CNN false-positive rate (risk score &gt; 0.3 during normal discharge) shall be ≤ 2% measured over a 30-minute NORMAL operating window. The Thermal CNN shall detect an overtemperature fault (60°C spike injection) with a risk score &gt; 0.3 within 30 seconds of fault onset. <strong>Acceptance</strong>: <code>tests/test_thermal_cnn_phase2.py::test_thermal_fpr_gate</code> and <code>::test_ot_detection_latency</code> pass.</td>
+<td>GAP-ML-004</td>
+<td>QM</td>
+<td>ML-TC-010</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="115-state-of-health-estimation">11.5 State of Health Estimation</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Derives From</th>
+<th>ASIL</th>
+<th>Verification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SW-REQ-ML-006</td>
+<td>The SOH Transformer shall produce meaningful SOH predictions when provided a sliding window of ≥10 charge-discharge cycle summaries. The system shall provide this history via synthetic cycle replay (<code>scripts/generate_cycle_history.py</code>) generating ≥500 cycles with NMC 811 capacity fade at 0.02% Ah/cycle. On synthetic 500-cycle data the following KPIs shall all be met: <strong>(a) RMSE ≤ 12.0%</strong> — primary gate; set at 1.23× the published LiionPro-DT benchmark of 9.79% to allow for synthetic-vs-real distribution gap; tightens to ≤ 9.79% in Phase 5 on real cycle data. <strong>(b) MAE ≤ 8.0%</strong> — median-error gate. <strong>(c) Major trend inversions &lt; 10</strong> — defined as a predicted SOH increase &gt; 2% between consecutive cycles; the 2% threshold tolerates ±1% model noise while flagging degraded monotonicity. <strong>(d) 95th-percentile absolute error ≤ 18.0%</strong> — tail-error gate; equals 1.5× the RMSE gate, consistent with Laplace-distributed residuals; ensures the vast majority of per-cycle predictions are useful even when a few outliers elevate RMSE. <strong>(e) Cycle-to-cycle prediction noise ≤ 1.5% standard deviation</strong> — measured as std dev of SOH[n] − SOH[n−1] over the 490 consecutive-cycle pairs on a strictly monotone-decreasing ground truth; at σ = 1.5% the P95 noise swing ≈ ±2.5%, remaining just below the 2% major-inversion threshold and validating that the ±1% noise assumption embedded in gate (c) is met. <strong>(f) All 490 predicted SOH values in the physically plausible range [65%, 100%]</strong> for an NMC 811 pack completing 500 cycles (expected true SOH ≈ 90% at cycle 499 with 0.02% Ah/cycle fade; any prediction outside this range indicates model divergence). <strong>(g) Inference latency ≤ 200 ms</strong> per cycle-window update on the VPS host (Intel/AMD x86-64, ONNX Runtime ≥ 1.15). <strong>Acceptance</strong>: <code>scripts/validate_soh_transformer.py</code> prints PASS on all seven gates (a)–(g).</td>
+<td>GAP-ML-005</td>
+<td>QM</td>
+<td>ML-TC-006</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="116-ci-pipeline-integrity">11.6 CI Pipeline Integrity</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Derives From</th>
+<th>ASIL</th>
+<th>Verification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SW-REQ-ML-007</td>
+<td>The CI <code>ml-sidecar-smoke</code> job shall assert that at least one CAN 0x705 (anomaly score) frame is received within a 30-second capture window after sidecar startup. Failure to receive a frame within this window shall fail the CI job (non-zero exit). The <code>continue-on-error</code> flag shall not be set. <strong>Acceptance</strong>: GitHub Actions <code>ml-sidecar-smoke</code> job fails when sidecar is intentionally broken (e.g., <code>ml_sidecar.py</code> exits immediately).</td>
+<td>GAP-ML-012</td>
+<td>QM</td>
+<td>ML-TC-007</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="117-model-provenance-and-reporting">11.7 Model Provenance and Reporting</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>ID</th>
+<th>Requirement</th>
+<th>Derives From</th>
+<th>ASIL</th>
+<th>Verification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SW-REQ-ML-008</td>
+<td>All deployed ML model versions shall be recorded in <code>models/registry.json</code>. Each entry shall contain: <code>id</code> (unique version string), <code>file</code> (path to model artifact), <code>training_data</code> (list of dataset IDs), <code>training_date</code>, <code>phase2_baseline_*</code> metric fields, and <code>deployed_to_vps</code> boolean. Null <code>phase2_baseline_*</code> fields indicate measurement not yet performed and shall not be merged to main after Phase 2 completion. <strong>Acceptance</strong>: <code>models/registry.json</code> parsed without error; all deployed models have non-null <code>phase2_baseline_*</code> fields by Day 60.</td>
+<td>Best practice</td>
+<td>QM</td>
+<td>ML-TC-008</td>
+</tr>
+<tr>
+<td>SW-REQ-ML-009</td>
+<td>A Phase 2 accuracy report (<code>docs/plans/baseline-metrics-phase2.md</code>) shall be published at Phase 2 close. The report shall document measured RMSE/F1/FPR/TPR metrics for all 5 deployed models across all available datasets. Every table row shall have a PASS/FAIL verdict against the gates defined in this Section 11. <strong>Acceptance</strong>: file exists, committed to main, zero <code>___</code> placeholder cells remaining.</td>
+<td>SWE.6</td>
+<td>QM</td>
+<td>ML-TC-009</td>
+</tr>
+</tbody>
+</table></div>
+<h3 id="118-traceability-summary">11.8 Traceability Summary</h3>
+<div class="table-scroll"><table>
+<thead>
+<tr>
+<th>SW-REQ-ML-ID</th>
+<th>SWE.3 Design Item</th>
+<th>SWE.4 Test</th>
+<th>SWE.6 Qualification Evidence</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td>SW-REQ-ML-001</td>
+<td>FOBSS feature extraction + norm pipeline; region-split evaluation; latency measurement</td>
+<td>ML-TC-001</td>
+<td>Phase 2 report SOC FOBSS rows (RMSE, MAE, P95, max, plateau/boundary RMSE, latency)</td>
+</tr>
+<tr>
+<td>SW-REQ-ML-002</td>
+<td><code>compute_norm_stats.py</code> + registry</td>
+<td>ML-TC-002</td>
+<td><code>data/norm_stats/registry.json</code></td>
+</tr>
+<tr>
+<td>SW-REQ-ML-003</td>
+<td><code>ocv_lookup_nmc811()</code> in plant_model.py</td>
+<td>ML-TC-003</td>
+<td><code>validate_ocv_table.py</code> output</td>
+</tr>
+<tr>
+<td>SW-REQ-ML-004</td>
+<td><code>retrain_anomaly_real.py</code> design</td>
+<td>ML-TC-004</td>
+<td>Phase 2 report anomaly normal row</td>
+</tr>
+<tr>
+<td>SW-REQ-ML-005</td>
+<td><code>dT/dt</code> computation in <code>append_to_windows()</code></td>
+<td>ML-TC-005</td>
+<td>Phase 2 report thermal dT/dt row</td>
+</tr>
+<tr>
+<td>SW-REQ-ML-006</td>
+<td><code>generate_cycle_history.py</code> + SOH window; P95/noise/range/latency validation</td>
+<td>ML-TC-006</td>
+<td>Phase 2 report SOH rows (RMSE, MAE, inversions, P95, noise, range, latency)</td>
+</tr>
+<tr>
+<td>SW-REQ-ML-007</td>
+<td>CI yaml strict assertion</td>
+<td>ML-TC-007</td>
+<td>GitHub Actions log</td>
+</tr>
+<tr>
+<td>SW-REQ-ML-008</td>
+<td><code>models/registry.json</code> schema</td>
+<td>ML-TC-008</td>
+<td><code>registry.json</code> committed</td>
+</tr>
+<tr>
+<td>SW-REQ-ML-009</td>
+<td>Phase 2 report template</td>
+<td>ML-TC-009</td>
+<td><code>baseline-metrics-phase2.md</code></td>
+</tr>
+<tr>
+<td>SW-REQ-ML-010</td>
+<td>dT/dt pipeline + thermal FPR measurement</td>
+<td>ML-TC-010</td>
+<td>Phase 2 report thermal FPR/latency row</td>
+</tr>
+</tbody>
+</table></div>
+<hr />
+<h2 id="10-acceptance-criteria_1">10. Acceptance Criteria</h2>
+<p>Each software requirement is accepted when:</p>
+<ol>
+<li>It is traced backward to at least one system requirement in SYS.2-001 (for <span class="trace-id" style="border-bottom:1px dashed #2ecc71;cursor:help"><a href="traceability.html" style="color:#2ecc71;text-decoration:none">SW-REQ-001</a><span class="trace-badges"><div class="tb-section"><span class="tb-label">&#x2191; Traces Up</span><br><a class="tb-link tb-up" href="sys-1-stakeholder-reqs.html#stkh-req-007">STKH-REQ-007</a><a class="tb-link tb-up" href="part-8-traceability.html#sys-req-020">SYS-REQ-020</a><a class="tb-link tb-up" href="part-4-tsc.html#tsr-001">TSR-001</a></div><div class="tb-section"><span class="tb-label">&#x2193; Traces Down</span><br><a class="tb-link tb-down" href="traceability.html">FI-COMBO-1395</a><a class="tb-link tb-down" href="traceability.html">FI-COMBO-1396</a><a class="tb-link tb-down" href="traceability.html">FI-COMBO-1397</a><a class="tb-link tb-down" href="traceability.html">FI-COMBO-1398</a><a class="tb-link tb-down" href="traceability.html">FI-COMBO-1399</a><a class="tb-link tb-down" href="traceability.html">FI-COMBO-1400</a><a class="tb-link tb-down" href="traceability.html">FI-COMBO-1407</a><a class="tb-link tb-down" href="traceability.html">FI-COMBO-1408</a><span style="color:var(--text2)"> +412 more</span></div></span></span> through <span class="trace-id" style="border-bottom:1px dashed #2ecc71;cursor:help"><a href="traceability.html" style="color:#2ecc71;text-decoration:none">SW-REQ-205</a><span class="trace-badges"><div class="tb-section"><span class="tb-label">&#x2191; Traces Up</span><br><a class="tb-link tb-up" href="sys-2-system-reqs.html#sys-req-151">SYS-REQ-151</a></div><div class="tb-section"><span class="tb-label">&#x2193; Traces Down</span><br><a class="tb-link tb-down" href="swe-5-integration-tests.html#it-002">IT-002</a><a class="tb-link tb-down" href="swe-4-unit-tests.html#ut-052">UT-052</a></div></span></span>) or to a documented audit gap reference (for SW-REQ-ML-001 through SW-REQ-ML-010).</li>
+<li>It is traced forward to detailed design in SWE.3-001.</li>
+<li>It is covered by at least one test case in SWE.4-001, SWE.5-001, or SWE.6-001.</li>
+<li>The covering test case passes on the POSIX SIL target.</li>
+</ol>
+<p>For SW-REQ-ML requirements, the SWE.6 qualification evidence is <code>docs/plans/baseline-metrics-phase2.md</code>, which documents measured metrics with PASS/FAIL verdicts.</p>
 <hr />
 <p><em>End of Document</em></p></div>
 <nav class="nav-buttons" aria-label="Adjacent documents"><a href="sys-5-system-qualification.html">&larr; SYS.5 System Qualification</a><a href="swe-2-sw-architecture.html">SWE.2 SW Architecture &rarr;</a></nav>

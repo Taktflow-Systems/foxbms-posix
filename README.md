@@ -137,7 +137,6 @@ Linked requirement IDs show upstream and downstream references on hover or keybo
 | [docs/aspice-cl2/](docs/aspice-cl2/) | **29** | Full ASPICE CL2 package + ISO 26262 ASIL-D safety analysis |
 | [docs/foxbms-upstream/](docs/foxbms-upstream/) | 25 | foxBMS module reference (state machine, diag, CAN, database) |
 | [docs/project/](docs/project/) | 9 | Gap analysis, coverage matrix, troubleshooting, audits |
-| [docs/business/](docs/business/) | 4 | ML anomaly detection, reusable SIL pipeline, HIL data plan |
 | [docs/test/](docs/test/) | 3 | Fault injection test matrices |
 
 ### Traceability Validation
@@ -177,7 +176,6 @@ foxbms-posix/
     ├── aspice-cl2/                   ASPICE CL2 + ISO 26262 ASIL-D
     ├── foxbms-upstream/              foxBMS module reference
     ├── project/                      Gap analysis, coverage, troubleshooting
-    ├── business/                     ML integration, reusable pipeline
     └── test/                         Fault injection test matrices
 ```
 
