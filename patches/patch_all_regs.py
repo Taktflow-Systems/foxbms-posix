@@ -10,7 +10,8 @@ stubs = []
 
 # Find all #define xxxREG ((type *)0xFFF...) patterns
 for hfile in glob.glob(os.path.join(base_dir, "HL_reg_*.h")):
-    with open(hfile) as f:
+    # HL_reg_sci.h holds a Windows-1252 dash; latin-1 keeps every byte.
+    with open(hfile, encoding="latin-1", newline="") as f:
         code = f.read()
 
     modified = False
@@ -34,7 +35,7 @@ extern char {buf_name}[];
         modified = True
 
     if modified:
-        with open(hfile, "w") as f:
+        with open(hfile, "w", encoding="latin-1", newline="") as f:
             f.write(code)
         print(f"Patched {os.path.basename(hfile)}: {len([s for s in stubs if True])} regs")
 

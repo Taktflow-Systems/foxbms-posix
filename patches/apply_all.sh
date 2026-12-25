@@ -99,7 +99,7 @@ for patch in "${PATCHES[@]}"; do
         continue
     fi
     echo -n "  Applying $patch... "
-    if python3 "$PATCH_PATH" 2>/dev/null; then
+    if python3 "$PATCH_PATH"; then
         echo "OK"
     else
         echo "FAILED"
@@ -113,13 +113,8 @@ echo ""
 if [ $FAILED -eq 0 ]; then
     echo "=== All patches applied successfully ==="
 else
-    echo "=== WARNING: $FAILED patch(es) failed ==="
+    echo "=== ERROR: $FAILED patch(es) failed ==="
     echo "This may happen if foxBMS source has changed from $EXPECTED_VERSION."
     echo "Check each failed patch and update line numbers if needed."
-    # patch_all_regs.py etpwm failure is known and non-critical — don't fail CI
-    if [ $FAILED -le 1 ]; then
-        echo "(1 failure tolerated — likely patch_all_regs.py etpwm register)"
-    else
-        exit 1
-    fi
+    exit 1
 fi

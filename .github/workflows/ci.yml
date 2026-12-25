@@ -21,6 +21,11 @@ on:
 env:
   CAN_IF: vcan1
 
+# bash with pipefail, so a failing test is not hidden by tee.
+defaults:
+  run:
+    shell: bash
+
 jobs:
   # ---------------------------------------------------------------------------
   # Job 1: Build, Smoke Test, and Quick Fault Injection
