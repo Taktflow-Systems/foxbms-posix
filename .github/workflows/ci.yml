@@ -43,7 +43,7 @@ jobs:
           sudo apt-get install -y --no-install-recommends \
             gcc make \
             python3 \
-            can-utils iproute2 linux-modules-extra-$(uname -r)
+            can-utils iproute2
 
       - name: Verify submodule checkout
         run: |
@@ -72,7 +72,11 @@ jobs:
 
       - name: Setup vCAN interface
         run: |
-          sudo modprobe vcan
+          # Hosted runner kernels do not always have a matching modules-extra package.
+          if ! sudo modprobe vcan; then
+            sudo apt-get install -y --no-install-recommends "linux-modules-extra-$(uname -r)"
+            sudo modprobe vcan
+          fi
           sudo ip link add ${{ env.CAN_IF }} type vcan
           sudo ip link set ${{ env.CAN_IF }} up
           ip link show ${{ env.CAN_IF }}
