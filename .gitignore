@@ -23,3 +23,6 @@ hardware/schematics/**/*.BomDoc
 hardware/schematics/**/*.PCBDwf
 hardware/schematics/**/*.PrjPcbVariants
 hardware/schematics/**/odb-data/
+
+# Fetched by scripts/fetch-foxbms.sh
+foxbms-2/

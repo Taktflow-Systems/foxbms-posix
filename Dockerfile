@@ -1,7 +1,7 @@
 # foxBMS POSIX vECU — Multi-stage Docker build
 #
 # Prerequisites:
-#   git submodule update --init   (foxbms-2 source must be present)
+#   bash scripts/fetch-foxbms.sh   (foxbms-2 source must be present)
 #
 # Usage:
 #   docker build -t foxbms-vecu .
@@ -24,7 +24,7 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
 WORKDIR /foxbms-posix
 
 # Copy repo (excluding items in .dockerignore)
-# NOTE: foxbms-2 submodule must be initialized before docker build.
+# NOTE: run scripts/fetch-foxbms.sh before docker build.
 #       .dockerignore strips .git/ dirs but keeps source files.
 COPY . .
 

@@ -8,6 +8,7 @@ import struct
 import time
 
 from fi.constants import (
+    BMS_ERROR,
     BMS_NORMAL,
     CAN_BMS_STATE_MSG,
     CAN_PROBE_CELL_VOLTAGE,

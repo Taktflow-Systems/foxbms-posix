@@ -8,8 +8,8 @@
 - **Ruby 3.4.4**: `C:\foxbms\Ruby\Ruby34-x64\`
 - **Ceedling 1.0.1**: `C:\foxbms\Ceedling\1.0.1\bin\`
 - **GCC 15.2 (MSYS2)**: `C:\tools\msys64\ucrt64\bin\` — foxBMS expects GCC 8.1 but 15 works with warning fixes
-- **gcovr**: `C:\Users\andao\AppData\Local\Programs\Python\Python312\Scripts\gcovr.exe`
-- **Python 3.12.10**: `C:\Users\andao\AppData\Local\Programs\Python\Python312\python.exe`
+- **gcovr**: `Scripts\gcovr.exe`
+- **Python 3.12.10**: `python.exe`
 
 ### GCC 15 Compatibility Fixes (conf/unit/app_project_win32.yml)
 Added to `:flags: :test: :compile: :*:`:

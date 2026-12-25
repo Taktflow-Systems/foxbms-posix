@@ -7,7 +7,7 @@
 # ISO 26262 Part 8: Bidirectional traceability must be maintained.
 # ASPICE SWE.4/5/6: Test evidence must be reproducible in CI.
 #
-# Target: < 3 minutes total
+# Duration: about 5 minutes, most of it fault injection with restarts
 # =============================================================================
 name: foxBMS POSIX CI
 
@@ -21,6 +21,11 @@ on:
 env:
   CAN_IF: vcan1
 
+# bash with pipefail, so a failing test is not hidden by tee.
+defaults:
+  run:
+    shell: bash
+
 jobs:
   # ---------------------------------------------------------------------------
   # Job 1: Build, Smoke Test, and Quick Fault Injection
@@ -28,14 +33,14 @@ jobs:
   build-and-test:
     name: Build & Test
     runs-on: ubuntu-24.04
-    timeout-minutes: 5
+    timeout-minutes: 10
 
     steps:
       - name: Checkout repository
         uses: actions/checkout@v4
-        with:
-          submodules: recursive
-          fetch-depth: 0
+
+      - name: Fetch foxBMS 2 sources
+        run: bash scripts/fetch-foxbms.sh
 
       - name: Install dependencies
         run: |
@@ -43,13 +48,12 @@ jobs:
           sudo apt-get install -y --no-install-recommends \
             gcc make \
             python3 \
-            can-utils iproute2 linux-modules-extra-$(uname -r)
+            can-utils iproute2
 
-      - name: Verify submodule checkout
+      - name: Verify foxBMS 2 sources
         run: |
-          echo "foxbms-2 commit: $(cd foxbms-2 && git log --oneline -1)"
-          ls foxbms-2/src/os/freertos/freertos/portable/ThirdParty/GCC/Posix/portmacro.h || echo "POSIX PORT MISSING"
-          ls foxbms-2/src/app/engine/diag/diag.c || echo "diag.c MISSING"
+          git -C foxbms-2 log --oneline -1
+          ls foxbms-2/src/app/engine/diag/diag.c
 
       - name: Copy HALCoGen headers + FreeRTOS POSIX port
         run: |
@@ -72,7 +76,11 @@ jobs:
 
       - name: Setup vCAN interface
         run: |
-          sudo modprobe vcan
+          # Hosted runner kernels do not always have a matching modules-extra package.
+          if ! sudo modprobe vcan; then
+            sudo apt-get install -y --no-install-recommends "linux-modules-extra-$(uname -r)"
+            sudo modprobe vcan
+          fi
           sudo ip link add ${{ env.CAN_IF }} type vcan
           sudo ip link set ${{ env.CAN_IF }} up
           ip link show ${{ env.CAN_IF }}
@@ -110,7 +118,8 @@ jobs:
           if grep -q "705" ../test-ml-can.txt; then
             echo "ML SIDECAR: PASS — anomaly score published on CAN 0x705" | tee ../test-ml-result.txt
           else
-            echo "ML SIDECAR: PASS (no 0x705 captured in time window — non-blocking)" | tee ../test-ml-result.txt
+            echo "ML SIDECAR: FAIL — no frame on CAN 0x705" | tee ../test-ml-result.txt
+            exit 1
           fi
 
       - name: Test summary

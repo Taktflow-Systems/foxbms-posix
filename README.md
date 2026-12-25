@@ -65,8 +65,8 @@ When a fault is confirmed (threshold counters prevent false alarms), the BMS tra
 
 | Metric | Value |
 |--------|-------|
-| Test cases | **2,005** (ASIL-D level) |
-| Test pass rate | **29/31** scenarios (100% runnable) |
+| Fault injection cases in the matrix | **2,005** |
+| Run in CI on every push to `main` | build, smoke test, first 10 priority-1 fault cases |
 | Requirement IDs traced | **415** with **1,953** links, **0 orphans** |
 | Documentation pages | **60** (ASPICE CL2 + ISO 26262) |
 | Project completion | **98%** (113/115 criteria met) |
@@ -88,19 +88,11 @@ When a fault is confirmed (threshold counters prevent false alarms), the BMS tra
 
 ```bash
 # Prerequisites: Ubuntu 24.04, GCC 13+, Python 3.12
-git clone --recursive https://github.com/nhuvaoanh123/foxbms-posix.git
+git clone https://github.com/Taktflow-Systems/foxbms-posix.git
 cd foxbms-posix
 
-# Apply patches to foxBMS source
-cd foxbms-2
-for p in ../patches/patch_*.py; do python3 "$p"; done
-cd ..
-
-# Build
-cd src && make clean && make -j4 && cd ..
-
-# Set up virtual CAN
-sudo ip link add vcan1 type vcan && sudo ip link set vcan1 up
+# Fetch foxBMS 2, apply the patches, build, set up virtual CAN
+./setup.sh vcan1
 
 # Run plant model (background)
 cd src && python3 plant_model.py vcan1 &
@@ -166,7 +158,7 @@ Current status: **415 IDs, 1,953 links, 0 broken, 0 untested leaves — PASS**
 foxbms-posix/
 ├── README.md, STATUS.md, PLAN.md    ← You are here
 ├── setup.sh                          ← Single-command setup + build + test
-├── foxbms-2/                         ← Upstream foxBMS v1.10.0 (submodule)
+├── foxbms-2/                         ← Upstream foxBMS v1.10.0 (scripts/fetch-foxbms.sh)
 ├── src/                              ← POSIX port source + tests
 │   ├── foxbms_posix_main.c           Entry point + cooperative main loop
 │   ├── hal_stubs_posix.c             80+ HAL stubs (replace real hardware)

@@ -4,7 +4,7 @@
 # Usage: ./setup.sh [vcan_interface]
 #
 # Does everything needed:
-# 1. Initialize foxbms-2 submodule
+# 1. Fetch the foxBMS 2 sources
 # 2. Apply all patches
 # 3. Build foxbms-vecu
 # 4. Set up virtual CAN
@@ -19,15 +19,10 @@ echo "=== foxBMS POSIX vECU Setup ==="
 echo "CAN interface: $CAN_IF"
 echo ""
 
-# Step 1: Submodule
-echo "--- Step 1: Initialize foxbms-2 submodule ---"
+# Step 1: foxBMS 2 sources
+echo "--- Step 1: Fetch foxBMS 2 sources ---"
 cd "$SCRIPT_DIR"
-if [ ! -f "foxbms-2/src/app/main/main.c" ]; then
-    git submodule update --init
-    echo "Submodule initialized."
-else
-    echo "Submodule already present."
-fi
+bash scripts/fetch-foxbms.sh
 
 # Step 2: Check HALCoGen headers (now committed in halcogen-headers/)
 echo ""
