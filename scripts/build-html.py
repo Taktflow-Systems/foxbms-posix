@@ -91,7 +91,7 @@ TRACE_GRAPH = None
 
 SECTIONS = [
     ("Project Overview", [
-        ("README", ROOT / "README-foxbms-posix.md"),
+        ("README", ROOT / "README.md"),
         ("STATUS", ROOT / "STATUS.md"),
         ("PLAN", ROOT / "PLAN.md"),
         ("SIL Demo Guide", DOCS_DIR / "SIL-DEMO-GUIDE.md"),
